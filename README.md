@@ -41,7 +41,7 @@ Copy this into your executor and run it:
 ```lua
 getgenv().LiquidGlassSkipIntro = true -- no intro, set this BEFORE loading the library
 
-local LiquidGlass = loadstring(game:HttpGet("https://raw.githubusercontent.com/fischgesichtert/LiquidGlass/main/dist/LiquidGlass.lua"))()
+local LiquidGlass = loadstring(game:HttpGet("https://raw.githubusercontent.com/WithKevinDev/InfinityUI/main/dist/LiquidGlass.lua"))()
 
 local Window = LiquidGlass:CreateWindow({
 	Title = "Infinity Hub",
@@ -294,7 +294,7 @@ This adds a ready-made page with theme, accent, blur, scale, sounds, the show/hi
 ```lua
 getgenv().LiquidGlassSkipIntro = true
 
-local LiquidGlass = loadstring(game:HttpGet("https://raw.githubusercontent.com/fischgesichtert/LiquidGlass/main/dist/LiquidGlass.lua"))()
+local LiquidGlass = loadstring(game:HttpGet("https://raw.githubusercontent.com/WithKevinDev/InfinityUI/main/dist/LiquidGlass.lua"))()
 LiquidGlass:SetConfigFolder("InfinityHub")
 
 local Window = LiquidGlass:CreateWindow({
@@ -369,12 +369,3 @@ LiquidGlass:Notify({ Title = "Infinity Hub", Content = "Loaded. Press Right Ctrl
 | A callback errors | It only prints a warning. It will not break the interface. |
 | Ran the script twice | The second run replaces the first one completely. |
 | An icon doesn't show | Use a valid icon name (`LiquidGlass.Icons` lists all 165), an asset id or a URL. Unknown names print a warning. |
-
----
-
-## Credits
-
-The interface is **LiquidGlass**, a UI library made by its original author, who is also credited by the "Entity" word in its intro. Its license applies to the library, so check it before using it in your own project. Infinity Hub only uses the library, and every script above loads the official build.
-
-- Library: [fischgesichtert/LiquidGlass](https://github.com/fischgesichtert/LiquidGlass)
-- Hub and scripts: WithKevinDev
