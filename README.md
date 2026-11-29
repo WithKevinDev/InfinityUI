@@ -39,7 +39,7 @@ Your executor needs `writefile`, `isfile` and `getcustomasset`. Most current exe
 Copy this into your executor and run it:
 
 ```lua
-getgenv().LiquidGlassSkipIntro = true -- no intro, set this BEFORE loading the library
+getgenv().LiquidGlassSkipIntro = true
 
 local LiquidGlass = loadstring(game:HttpGet("https://raw.githubusercontent.com/WithKevinDev/InfinityUI/main/dist/LiquidGlass.lua"))()
 
