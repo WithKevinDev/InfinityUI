@@ -2,7 +2,7 @@
 
 **An iOS 26 "Liquid Glass" UI library for Roblox scripts.** Frosted glass that refracts the world behind it, lens-shaped edges, spring physics, glass sounds, and a 3D glass intro. It's one file and supports every kind of script.
 
-![LiquidGlass window](docs/images/window.png)
+![Infinity hub](docs/images/window.png)
 
 ## Features
 
