@@ -74,16 +74,6 @@ LiquidGlass:Notify({ Title = "Loaded", Content = "Press Right Ctrl to hide the w
 
 Press **Right Ctrl** to hide or show the window.
 
-### Turning the intro off
-
-The library plays a short 3D intro before the first window. To skip it, put this line **above** the `loadstring`:
-
-```lua
-getgenv().LiquidGlassSkipIntro = true
-```
-
-If the intro is on, players can also skip it with a click, Space or Enter.
-
 ---
 
 ## Tutorial
