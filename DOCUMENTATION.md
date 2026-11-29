@@ -27,7 +27,9 @@
 ## Loading
 
 ```lua
-local LiquidGlass = loadstring(game:HttpGet("https://raw.githubusercontent.com/fischgesichtert/LiquidGlass/main/dist/LiquidGlass.lua"))()
+getgenv().LiquidGlassSkipIntro = true
+
+local InfinityUI = loadstring(game:HttpGet("https://raw.githubusercontent.com/WithKevinDev/InfinityUI/main/dist/LiquidGlass.lua"))()
 ```
 
 Running the script a second time replaces the previous copy completely. That removes its windows, blur, sounds and connections.
