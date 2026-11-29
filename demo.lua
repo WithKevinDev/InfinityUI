@@ -72,7 +72,7 @@ end
 
 local Window = LiquidGlass:CreateWindow({
 	Title = "Infinity Hub",
-	Subtitle = "made by Kevin",
+	Subtitle = "dsc.gg/infinityhub",
 	Icon = "sparkle",
 	Size = Vector2.new(760, 520),
 	ToggleKey = Enum.KeyCode.RightControl,
