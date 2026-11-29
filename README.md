@@ -1,4 +1,4 @@
-# LiquidGlass
+# Infinity UI
 
 **An iOS 26 "Liquid Glass" UI library for Roblox scripts.** Frosted glass that refracts the world behind it, lens-shaped edges, spring physics, glass sounds, and a 3D glass intro. It's one file and supports every kind of script.
 
@@ -22,11 +22,11 @@
 ## Quick start
 
 ```lua
-local LiquidGlass = loadstring(game:HttpGet("https://raw.githubusercontent.com/fischgesichtert/LiquidGlass/main/dist/LiquidGlass.lua"))()
+local LiquidGlass = loadstring(game:HttpGet("https://raw.githubusercontent.com/WithKevinDev/InfinityUI/main/dist/LiquidGlass.lua"))()
 
 local Window = LiquidGlass:CreateWindow({
-	Title = "My Script",
-	Subtitle = "v1.0",
+	Title = "Infinity Hub",
+	Subtitle = "made by Infinity",
 	Icon = "bolt",
 })
 
@@ -87,11 +87,3 @@ Two demos come with it:
 ## Requirements
 
 The executor needs `writefile`, `isfile` and `getcustomasset`; most current executors have them. The 3D intro uses `EditableMesh`; without it, a 2D version of the intro plays instead. Without file access the UI still works, but it shows plain outlines instead of glass textures and plays no sounds.
-
-## License
-
-LiquidGlass is **not open source**. You may load the official library in your own scripts with the loadstring above. You may not copy, modify, re-upload, redistribute or sell it or any part of it (code, sounds, icons, images), and the "Made by Entity" credit and intro must stay. See [LICENSE](LICENSE) for the full terms.
-
-## Credits
-
-Made by **Entity**. The glass sounds were generated with ElevenLabs.
