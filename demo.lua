@@ -1,14 +1,18 @@
 local LINKS = {
-	{ Name = "Discord", URL = "https://discord.gg/7s8wWGmFqN", Color = Color3.fromRGB(88, 101, 242) },
+	{ Name = "Discord", URL = "https://dsc.gg/infinityhubb", Color = Color3.fromRGB(88, 101, 242) },
 	{ Name = "TikTok", URL = "https://www.tiktok.com/@infinityhubofficial", Color = Color3.fromRGB(255, 45, 85) },
+	{ Name = "ScriptBlox", URL = "https://scriptblox.com/u/Infinityhubofficial", Color = Color3.fromRGB(0, 200, 120) },
+	{ Name = "RScripts", URL = "https://rscripts.net/@InfinityHubb", Color = Color3.fromRGB(255, 140, 0) },
 }
 
 local env = (getgenv and getgenv()) or _G
 env.LiquidGlassSkipIntro = true
 
 local LiquidGlass = loadstring(game:HttpGet("https://raw.githubusercontent.com/WithKevinDev/InfinityUI/main/dist/LiquidGlass.lua"))()
+LiquidGlass:SetConfigFolder("InfinityHub_Demo")
 
 local Players = game:GetService("Players")
+local RunService = game:GetService("RunService")
 local MarketplaceService = game:GetService("MarketplaceService")
 local LocalPlayer = Players.LocalPlayer
 
@@ -19,23 +23,15 @@ end)
 
 local function copyText(text)
 	local fn = setclipboard or toclipboard or (syn and syn.write_clipboard)
-	if not fn then
-		return false
-	end
-	return (pcall(fn, text))
+	if not fn then return false end
+	return pcall(fn, text)
 end
 
 local function executorInfo()
-	if not identifyexecutor then
-		return "Unknown"
-	end
+	if not identifyexecutor then return "Unknown" end
 	local ok, name, version = pcall(identifyexecutor)
-	if not ok or not name then
-		return "Unknown"
-	end
-	if version then
-		return tostring(name) .. " " .. tostring(version)
-	end
+	if not ok or not name then return "Unknown" end
+	if version then return tostring(name) .. " " .. tostring(version) end
 	return tostring(name)
 end
 
@@ -56,9 +52,7 @@ local function hardwareId()
 end
 
 local function shorten(text)
-	if #text > 16 then
-		return text:sub(1, 7) .. "…" .. text:sub(-7)
-	end
+	if #text > 16 then return text:sub(1, 7) .. "…" .. text:sub(-7) end
 	return text
 end
 
@@ -72,31 +66,31 @@ end
 
 local Window = LiquidGlass:CreateWindow({
 	Title = "Infinity Hub",
-	Subtitle = "dsc.gg/infinityhub",
+	Subtitle = "dsc.gg/infinityhubb",
 	Icon = "sparkle",
-	Size = Vector2.new(760, 520),
+	Size = Vector2.new(780, 560),
 	ToggleKey = Enum.KeyCode.RightControl,
+	Accent = Color3.fromRGB(0, 255, 200),
 })
 
 local AboutTab = Window:AddTab({ Title = "About", Icon = "info" })
 
 local Brand = AboutTab:AddSection("Infinity Hub")
-Brand:AddParagraph({ Title = "About", Content = "A script hub built on the InfinityUI liquid glass library. Press Right Ctrl to hide or show the window. Tap a link below to copy it to your clipboard." })
+Brand:AddParagraph({
+	Title = "About",
+	Content = "A script hub built on the InfinityUI liquid glass library.\nPress Right Ctrl to hide or show the window.\nTap a link below to copy it."
+})
 
 local Social = AboutTab:AddSection("Links")
 for _, link in ipairs(LINKS) do
-	local hasUrl = link.URL ~= ""
 	Social:AddButton({
 		Title = link.Name,
-		Description = hasUrl and link.URL or "Link not set",
+		Description = link.URL,
 		Icon = "link",
 		IconColor = link.Color,
 		Accessory = "Copy",
-		Tooltip = "Copies the link to your clipboard",
 		Callback = function()
-			if not hasUrl then
-				LiquidGlass:Notify({ Title = link.Name .. " link not set", Content = "Fill it in the LINKS table at the top of the script.", Type = "Warning", Duration = 4 })
-			elseif copyText(link.URL) then
+			if copyText(link.URL) then
 				LiquidGlass:Notify({ Title = link.Name .. " link copied", Content = link.URL, Type = "Success", Duration = 3 })
 			else
 				LiquidGlass:Notify({ Title = "Clipboard unavailable", Content = link.URL, Type = "Warning", Duration = 5 })
@@ -105,36 +99,29 @@ for _, link in ipairs(LINKS) do
 	})
 end
 
-local Dash = Window:AddTab({ Title = "Dashboard", Icon = "home" })
+local DashTab = Window:AddTab({ Title = "Dashboard", Icon = "home" })
 
-local Welcome = Dash:AddSection("Welcome back")
-Welcome:AddImage({ Image = "rbxthumb://type=GameIcon&id=" .. game.GameId .. "&w=512&h=512", Height = 140, Caption = gameName })
-Welcome:AddParagraph({ Title = "Hi, " .. LocalPlayer.DisplayName .. " 👋", Content = "Everything in Infinity Hub is real liquid glass. Drag the switches, sliders and segmented controls — the glass follows your finger and snaps back like a drop." })
+local Welcome = DashTab:AddSection("Welcome")
+Welcome:AddParagraph({
+	Title = "Hi, " .. LocalPlayer.DisplayName .. " 👋",
+	Content = "Infinity Hub demo for " .. gameName .. ".\nRight Ctrl = toggle UI."
+})
 Welcome:AddButtons({
 	{ Title = "What's new", Style = "Primary", Icon = "bell", Callback = function()
-		LiquidGlass:Notify({
-			Title = "Infinity Hub updated",
-			Content = "Every size now follows one grid: rows, controls and buttons line up everywhere.",
-			Type = "Success",
-			Duration = 8,
-			Actions = { { Title = "Nice" } },
-		})
+		LiquidGlass:Notify({ Title = "Infinity Hub", Content = "Updated links + device info.", Type = "Success", Duration = 5 })
 	end },
-	{ Title = "About", Icon = "info", Callback = function()
-		Window:SelectTab(AboutTab)
-	end },
+	{ Title = "Go to About", Icon = "info", Callback = function() Window:SelectTab(AboutTab) end },
 })
 
-local Stats = Dash:AddSection("Session")
+local Stats = DashTab:AddSection("Session")
 local playersLabel = Stats:AddButton({ Title = "Players in server", Icon = "users", IconColor = Color3.fromRGB(10, 132, 255), Accessory = tostring(#Players:GetPlayers()) })
 local timeLabel = Stats:AddButton({ Title = "Time in server", Icon = "clock", IconColor = Color3.fromRGB(255, 159, 10), Accessory = "0:00" })
 local fpsBar = Stats:AddProgress({ Title = "Frame rate", Max = 120, Suffix = " fps", Default = 60 })
+
 task.spawn(function()
 	local started = os.clock()
 	local frames, last = 0, os.clock()
-	local conn = game:GetService("RunService").RenderStepped:Connect(function()
-		frames += 1
-	end)
+	local conn = RunService.RenderStepped:Connect(function() frames += 1 end)
 	while not LiquidGlass:IsUnloaded() do
 		task.wait(1)
 		local now = os.clock()
@@ -147,17 +134,23 @@ task.spawn(function()
 	conn:Disconnect()
 end)
 
-local System = Dash:AddSection("This device")
+local System = DashTab:AddSection("This device")
 local executorText = executorInfo()
-System:AddButton({ Title = "Executor", Icon = "bolt", IconColor = Color3.fromRGB(255, 204, 0), Accessory = executorText, Tooltip = "Click to copy", Callback = function()
-	if copyText(executorText) then
-		LiquidGlass:Notify({ Title = "Copied", Content = executorText, Type = "Success", Duration = 2.5 })
-	else
-		LiquidGlass:Notify({ Title = "Clipboard unavailable", Type = "Warning", Duration = 3 })
+System:AddButton({
+	Title = "Executor",
+	Icon = "bolt",
+	IconColor = Color3.fromRGB(255, 204, 0),
+	Accessory = executorText,
+	Tooltip = "Click to copy",
+	Callback = function()
+		if copyText(executorText) then
+			LiquidGlass:Notify({ Title = "Copied", Content = executorText, Type = "Success", Duration = 2.5 })
+		else
+			LiquidGlass:Notify({ Title = "Clipboard unavailable", Type = "Warning", Duration = 3 })
+		end
 	end
-end })
+})
 System:AddButton({ Title = "Account age", Icon = "user", IconColor = Color3.fromRGB(94, 92, 230), Accessory = accountAgeText() })
-
 local hwid, hwidSource = hardwareId()
 System:AddButton({
 	Title = "HWID",
@@ -168,9 +161,7 @@ System:AddButton({
 	Tooltip = "Click to copy the full value",
 	Disabled = hwid == nil,
 	Callback = function()
-		if not hwid then
-			return
-		end
+		if not hwid then return end
 		if copyText(hwid) then
 			LiquidGlass:Notify({ Title = "HWID copied", Type = "Success", Duration = 2.5 })
 		else
@@ -179,6 +170,15 @@ System:AddButton({
 	end,
 })
 
+local MainTab = Window:AddTab({ Title = "Main", Icon = "home" })
+local MainSec = MainTab:AddSection("Example Features")
+MainSec:AddToggle({ Title = "Example Toggle", Flag = "exampleToggle", Default = false, Callback = function(v) print("Toggle:", v) end })
+MainSec:AddSlider({ Title = "Example Slider", Min = 0, Max = 100, Default = 50, Flag = "exampleSlider", Callback = function(v) print("Slider:", v) end })
+MainSec:AddButton({ Title = "Example Button", Style = "Primary", Callback = function()
+	LiquidGlass:Notify({ Title = "Clicked", Content = "Example button works.", Type = "Success", Duration = 3 })
+end })
+
 Window:AddSettingsTab()
 
 LiquidGlass:Notify({ Title = "Infinity Hub loaded", Content = "Press Right Ctrl to hide or show the window.", Type = "Success", Duration = 5 })
+print("[Infinity Hub] Demo loaded | Skip intro | About + Dashboard ready")
